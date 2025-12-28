@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>{{ title }}</title>
+
+
+    <link rel="stylesheet" href="{% static 'fee/css/fee.css' %}">
+</head>
+<body>
+
+    <h1>{{ title }}</h1>
+
+    <img src="{% static 'fee/images/fee.jpg' %}" width="150">
+
+    <table border="1" align="center">
+        <tr>
+            <th>Course</th>
+            <th>Fee</th>
+        </tr>
+        {% for item in fees %}
+        <tr>
+            <td>{{ item.course }}</td>
+            <td>Rs. {{ item.amount }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
